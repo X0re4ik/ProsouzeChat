@@ -31,6 +31,9 @@ async function loadModels(req) {
   const defaultModelsConfig = await loadDefaultModels(req);
   const customModelsConfig = await loadConfigModels(req);
 
+  console.log("defaultModelsConfig", defaultModelsConfig)
+  console.log("customModelsConfig", customModelsConfig)
+
   const modelConfig = { ...defaultModelsConfig, ...customModelsConfig };
 
   await cache.set(CacheKeys.MODELS_CONFIG, modelConfig);
